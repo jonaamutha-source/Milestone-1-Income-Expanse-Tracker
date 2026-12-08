@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="brand"><span>₹</span><div><h1>MoneyMate</h1><small>Smart money management</small></div></div>
+    <div><button id="theme-btn">🌙</button> <button id="export-btn">↓ Export</button></div>
+</header>
+
+<main>
+    <section class="welcome">
+        <div><small>YOUR PERSONAL FINANCE DASHBOARD</small>
+        <h2>Welcome back! 👋</h2>
+        <p>Make every rupee count. Track, save and grow.</p></div>
+        <div class="emoji">💰</div>
+    </section>
+
+    <section class="summary">
+        <article><small>Total Balance</small><h2 id="balance">₹0</h2><span>💳 Available money</span></article>
+        <article><small>Total Income</small><h2 id="income">₹0</h2><span>↗ Money received</span></article>
+        <article><small>Total Expenses</small><h2 id="expense">₹0</h2><span>↘ Money spent</span></article>
+    </section>
+
+    <section class="layout">
+        <div class="panel">
+            <h2 id="form-heading">＋ Add Transaction</h2>
+            <form id="transaction-form">
+                <label>Description</label>
+                <input id="description" placeholder="e.g. Monthly salary" required maxlength="60">
+                <label>Amount (₹)</label>
+                <input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+                <label>Type</label>
+                <select id="type"><option value="income">Income</option><option value="expense">Expense</option></select>
+                <label>Category</label>
+                <select id="category">
+                    <option>Salary</option><option>Food</option><option>Shopping</option>
+                    <option>Transport</option><option>Education</option><option>Bills</option>
+                    <option>Entertainment</option><option>Health</option><option>Other</option>
+                </select>
+                <label>Date</label>
+                <input id="date" type="date" required>
+                <button class="primary" id="submit-btn">Add Transaction</button>
+                <button class="secondary hidden" type="button" id="cancel-btn">Cancel Editing</button>
+                <p id="form-message"></p>
+            </form>
+        </div>
+
+        <div class="side">
+            <div class="panel">
+                <h2>🎯 Monthly Budget</h2>
+                <input id="budget-input" type="number" min="0" placeholder="Enter monthly budget">
+                <button class="primary" id="save-budget">Save Budget</button>
+                <p id="budget-spent">Spent: ₹0</p>
+                <div class="track"><div id="budget-progress"></div></div>
+                <p id="budget-status">Set a budget to begin.</p>
+            </div>
+            <div class="panel">
+                <h2>📊 Spending Categories</h2>
+                <div id="category-chart">No expense data yet.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel history">
+        <h2>Transaction History</h2>
+        <div class="filters">
+            <input id="search-input" placeholder="🔍 Search...">
+            <select id="filter"><option value="all">All</option><option value="income">Income</option><option value="expense">Expense</option></select>
+            <input type="month" id="month-filter">
+        </div>
+        <p id="transaction-count"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead>
+                <tbody id="transaction-list"></tbody>
+            </table>
+        </div>
+        <div id="empty-state">🧾<h3>No transactions found</h3><p>Add a transaction to get started.</p></div>
+    </section>
+</main>
+<footer>Made with 💜 | MoneyMate © 2026</footer>
+<script src="script.js"></script>
+</body>
+</html>
