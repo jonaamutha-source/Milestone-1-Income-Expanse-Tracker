@@ -1,4 +1,3 @@
-
 # Income & Expense Tracker
 
 ## About the Project
@@ -35,6 +34,20 @@ Income-Expense-Tracker/
 
 ## AI Usage
 AI tools were used for learning, code explanations, design ideas and debugging assistance.
+
+## Screenshots
+
+### 1. Dashboard
+Dashboard.png
+
+### 2. Add transactions
+Add transactions.png
+
+### 3. Monthly Budget and Spending
+Monthly Budget and spending.png
+
+### 4. Transaction History
+Transaction History.png
 
 ## Author
 Student Project – Milestone 1
